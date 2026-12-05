@@ -3,60 +3,362 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Agleto Games</title>
-    <meta name="description" content="Agleto Games - coming soon.">
-    <meta name="theme-color" content="#ffffff">
-    <link rel="preload" as="image" href="images/pic01.jpg">
+    <title>Agleto Games - Coming Soon</title>
+    <meta name="description" content="Agleto Games - Indie Game Development.">
+    <meta name="theme-color" content="#f5f3ec">
+    <meta property="og:title" content="Agleto Games">
+    <meta property="og:description" content="Indie Game Development">
+    <meta property="og:image" content="https://agletogames.com/images/logo-560.png">
+    <link rel="icon" type="image/png" href="images/logo-560.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Inter:wght@500;700&display=swap" rel="stylesheet">
     <style>
-        html, body {
-            margin: 0;
-            padding: 0;
-            height: 100%;
-            overflow: hidden;
-            background-color: #ffffff; /* Fills any space around the background image */
+        :root {
+            --yellow: #ffd21f;
+            --ink: #16161d;
+            --green: #6fd35a;
+            --paper: #f5f3ec;
+            --muted: #6b6a73;
         }
 
-        .background {
+        * { box-sizing: border-box; }
+
+        html, body {
+            margin: 0;
+            min-height: 100%;
+        }
+
+        body {
+            min-height: 100vh;
+            min-height: 100dvh;
+            overflow-x: hidden;
+            background-color: var(--paper);
+            /* Repeating mini cat heads and spanners */
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='none' stroke='%238a8794' stroke-opacity='.32' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate(22 22) rotate(-12 12 12)'%3E%3Cpath d='M5 10 L5.5 3.5 L10 7 Q12 6.6 14 7 L18.5 3.5 L19 10 Q20.5 12.5 19.5 15.5 Q17.5 20 12 20 Q6.5 20 4.5 15.5 Q3.5 12.5 5 10 Z'/%3E%3Cpath d='M11 15.2 L12 16.2 L13 15.2'/%3E%3C/g%3E%3Cg transform='translate(92 88) rotate(8 12 12)'%3E%3Cpath d='M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z'/%3E%3C/g%3E%3C/g%3E%3Cg fill='%238a8794' fill-opacity='.32'%3E%3Cg transform='translate(22 22) rotate(-12 12 12)'%3E%3Ccircle cx='9' cy='12.5' r='1.1'/%3E%3Ccircle cx='15' cy='12.5' r='1.1'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            background-size: 140px 140px;
+            color: var(--ink);
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            display: grid;
+            grid-template-rows: 1fr auto;
+            justify-items: center;
+            align-items: center;
+            padding: 24px;
+        }
+
+        /* ---------- Caution tape ---------- */
+        .tapes {
             position: fixed;
             inset: 0;
-            background: url('images/pic01.jpg') center / contain no-repeat;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .tape {
+            position: absolute;
+            left: -25vw;
+            width: 150vw;
+            height: clamp(38px, 5vw, 56px);
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+        }
+
+        /* Hazard-stripe tape */
+        .tape--stripes {
+            background: repeating-linear-gradient(-45deg,
+                var(--yellow) 0 26px, var(--ink) 26px 52px);
+        }
+
+        .tape-1 { top: 9%;  transform: rotate(-7deg);  animation: tape-in-left 0.8s cubic-bezier(.2,.8,.2,1) both; }
+        .tape-2 { bottom: 1%; transform: rotate(3deg); overflow: visible; animation: tape-in-right 0.8s 0.15s cubic-bezier(.2,.8,.2,1) both; }
+        @keyframes tape-in-left {
+            from { translate: -120% 0; }
+            to   { translate: 0 0; }
+        }
+        @keyframes tape-in-right {
+            from { translate: 120% 0; }
+            to   { translate: 0 0; }
+        }
+
+        /* ---------- Main card ---------- */
+        main {
+            position: relative;
+            z-index: 1;
+            width: min(100%, 560px);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
         }
 
         .logo {
-            position: fixed;
-            /* Scales with the screen: min, preferred, max */
-            width: clamp(140px, 28vw, 350px);
-            top: clamp(16px, 8vh, 80px);
-            right: clamp(16px, 7vw, 100px);
+            width: clamp(188px, 42vw, 288px);
             height: auto;
-            transform: rotate(-20deg);  /* Sticker tilt */
-            filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.3));
-            z-index: 10;
+            transform: rotate(-12deg);
+            filter: drop-shadow(0 12px 16px rgba(0, 0, 0, 0.45));
+            transition: transform 0.3s cubic-bezier(.3,1.5,.5,1);
+        }
+        .logo:hover { transform: rotate(-4deg) scale(1.05); }
+
+        .logo-wrap {
+            display: block;
+            animation: drop-in 0.9s 0.35s cubic-bezier(.3,1.5,.5,1) both;
+        }
+        @keyframes drop-in {
+            from { opacity: 0; transform: translateY(-60px) rotate(-30deg) scale(0.6); }
+            to   { opacity: 1; transform: none; }
         }
 
-        /* Phones held upright: smaller logo, tucked into the corner */
-        @media (max-width: 600px) and (orientation: portrait) {
-            .logo {
-                width: 38vw;
-                top: max(16px, env(safe-area-inset-top));
-                right: max(12px, env(safe-area-inset-right));
-                transform: rotate(-15deg);
-            }
+        /* Loud, chunky title */
+        h1 {
+            font-family: 'Bowlby One', 'Arial Black', Impact, sans-serif;
+            font-weight: 400;
+            font-size: clamp(34px, 9vw, 60px);
+            line-height: 1.05;
+            margin: 26px 0 10px;
+            letter-spacing: 0.01em;
+            word-spacing: -0.18em;
+            color: var(--ink);
         }
 
-        /* Short landscape screens (phones on their side) */
-        @media (max-height: 500px) and (orientation: landscape) {
-            .logo {
-                width: 22vh;
-                min-width: 110px;
-                top: 12px;
-                right: max(16px, env(safe-area-inset-right));
+        .tagline {
+            margin: 0 0 26px;
+            font-size: clamp(15px, 2.2vw, 18px);
+            color: var(--muted);
+        }
+
+        /* ---------- Loading bar ---------- */
+        .status {
+            width: 100%;
+            margin-bottom: 26px;
+        }
+
+        .status-label {
+            display: flex;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+            margin-bottom: 8px;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .dots::after {
+            content: '';
+            animation: dots 1.6s steps(4) infinite;
+        }
+        @keyframes dots {
+            0%   { content: ''; }
+            25%  { content: '.'; }
+            50%  { content: '..'; }
+            75%  { content: '...'; }
+        }
+
+        .bar {
+            height: 26px;
+            border-radius: 999px;
+            background: #fff;
+            border: 2px solid #dcd8cc;
+            overflow: hidden;
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+
+        .bar-fill {
+            position: relative;
+            height: 100%;
+            width: 68%;
+            border-radius: 999px;
+            background: repeating-linear-gradient(-45deg,
+                var(--yellow) 0 14px, var(--ink) 14px 28px);
+            background-size: 39.6px 100%; /* one stripe pair along the bar (28 * sqrt 2) */
+            /* Shape the leading edge into an open-ended spanner head; the stripes carry on through it */
+            -webkit-mask: linear-gradient(#000 0 0) left / calc(100% - 14px) 100% no-repeat,
+                          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 20'%3E%3Cpath d='M0 0H16A10 10 0 0 1 24.66 5H19A5 5 0 0 0 19 15H24.66A10 10 0 0 1 16 20H0Z'/%3E%3C/svg%3E") right / auto 100% no-repeat;
+            mask: linear-gradient(#000 0 0) left / calc(100% - 14px) 100% no-repeat,
+                  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 20'%3E%3Cpath d='M0 0H16A10 10 0 0 1 24.66 5H19A5 5 0 0 0 19 15H24.66A10 10 0 0 1 16 20H0Z'/%3E%3C/svg%3E") right / auto 100% no-repeat;
+            animation:
+                fill 1.6s 0.7s cubic-bezier(.2,.8,.2,1) both,
+                stripes 0.9s linear infinite;
+        }
+
+        @keyframes fill {
+            from { width: 0; }
+        }
+        @keyframes stripes {
+            to { background-position: 39.6px 0; }
+        }
+
+        /* ---------- Button ---------- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 13px 22px;
+            border-radius: 12px;
+            background: var(--ink);
+            color: #fff;
+            font-weight: 700;
+            font-size: 15px;
+            text-decoration: none;
+            box-shadow: 0 4px 0 var(--green);
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+        .btn:hover  { transform: translateY(-2px); box-shadow: 0 6px 0 var(--green); }
+        .btn:active { transform: translateY(2px);  box-shadow: 0 2px 0 var(--green); }
+        .btn:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+        .btn svg { width: 20px; height: 20px; fill: currentColor; }
+
+        /* Staggered fade-up for the text content */
+        .rise {
+            animation: rise 0.7s cubic-bezier(.2,.8,.2,1) both;
+        }
+        h1.rise       { animation-delay: 0.55s; }
+        .tagline.rise { animation-delay: 0.65s; }
+        .status.rise  { animation-delay: 0.75s; }
+        .btn.rise     { animation: rise 0.7s 0.85s cubic-bezier(.2,.8,.2,1) both; }
+
+        @keyframes rise {
+            from { opacity: 0; transform: translateY(16px); }
+            to   { opacity: 1; transform: none; }
+        }
+
+        /* ---------- Chief engineer ---------- */
+        /* Shadow rides on the bottom tape, feet on its top edge */
+        .engineer {
+            position: absolute;
+            bottom: calc(100% - 3px);
+            translate: 0 13.5%; /* drop so the back paw stands on the edge and the front paw overlaps the tape */
+            right: calc(25vw + clamp(16px, 6vw, 110px));
+            width: clamp(96px, 11.4vw, 174px);
+            margin: 0;
+        }
+        .engineer img {
+            display: block;
+            width: 100%;
+            height: auto;
+            filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.2));
+        }
+
+        /* Small diagram-style annotation above her, leader line pointing down at 45deg */
+        .note {
+            position: absolute;
+            bottom: calc(100% + 26px);
+            right: 62%;
+            transform: rotate(-3deg); /* cancel the tape's tilt so the label sits level */
+            color: var(--muted);
+            white-space: nowrap;
+            text-align: right;
+            line-height: 1.2;
+        }
+        .note small {
+            display: block;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+        .note em {
+            font-size: 13px;
+            color: var(--ink);
+        }
+        .note-line {
+            position: absolute;
+            left: calc(100% + 4px);
+            top: 100%;
+            width: 40px;
+            height: 1px;
+            background: var(--muted);
+            transform-origin: 0 50%;
+            rotate: 45deg;
+        }
+        .note-line::after {
+            content: '';
+            position: absolute;
+            right: -3px;
+            top: -2px;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--ink);
+        }
+
+        /* Footer sits under the content; a small pill keeps it readable over the tape */
+        footer {
+            position: relative;
+            z-index: 1;
+            align-self: end;
+            margin-top: 8px;
+            padding: 3px 10px;
+            border-radius: 999px;
+            background: var(--paper);
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        /* Short screens (phones on their side): tighten everything */
+        @media (max-height: 560px) {
+            .logo { width: 110px; }
+            h1 { margin-top: 10px; font-size: 32px; }
+            .tagline, .status { margin-bottom: 14px; }
+            .tape { height: 30px; }
+            .tape-1 { top: -12px; }
+            .tape-2 { bottom: -14px; }
+            .engineer { display: none; }
+            footer { display: none; }
+        }
+
+        /* Respect people who turn off animations */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition: none !important;
             }
         }
     </style>
 </head>
 <body>
-    <div class="background" role="img" aria-label="Agleto Games artwork"></div>
-    <img src="images/logo.png" alt="Agleto Games logo" class="logo" decoding="async">
+    <div class="tapes" aria-hidden="true">
+        <div class="tape tape--stripes tape-1"></div>
+        <div class="tape tape--stripes tape-2">
+            <div class="engineer">
+                <div class="note">
+                    <small>Chief Engineer</small><em>Shadow</em>
+                    <span class="note-line"></span>
+                </div>
+                <img src="images/shadow-dino.webp" width="700" height="508" alt="">
+            </div>
+        </div>
+    </div>
+
+    <main>
+        <span class="logo-wrap">
+            <img class="logo" src="images/logo-sticker.png" alt="Agleto Games logo"
+                 width="560" height="560"
+                 onerror="this.onerror=null;this.src='images/logo-560.png'">
+        </span>
+
+        <h1 class="rise">Agleto Games</h1>
+        <p class="tagline rise">Indie Game Development</p>
+
+        <div class="status rise" role="status">
+            <div class="status-label">
+                <span>Cooking in progress<span class="dots" aria-hidden="true"></span></span>
+            </div>
+            <div class="bar"><div class="bar-fill"></div></div>
+        </div>
+
+        <a class="btn rise" href="https://github.com/AgletoGames" target="_blank" rel="noopener">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+            Follow us on GitHub
+        </a>
+
+    </main>
+
+    <footer>&copy; <span id="year">2026</span> Agleto Games</footer>
+    <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
 </html>

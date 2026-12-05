@@ -2,42 +2,61 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Agleto Games</title>
+    <meta name="description" content="Agleto Games - coming soon.">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="preload" as="image" href="images/pic01.jpg">
     <style>
-        body, html {
+        html, body {
             margin: 0;
             padding: 0;
             height: 100%;
-            width: 100%;
             overflow: hidden;
-            background-color: #ffffff; /* Choose a color that complements your image */
+            background-color: #ffffff; /* Fills any space around the background image */
         }
+
         .background {
-            width: 100%;
-            height: 100%;
-            background-image: url('images/pic01.jpg');
-            background-position: center;
-            background-repeat: no-repeat;
-            background-size: contain;
             position: fixed;
-            top: 0;
-            left: 0;
+            inset: 0;
+            background: url('images/pic01.jpg') center / contain no-repeat;
         }
+
         .logo {
             position: fixed;
-            top: 80px;  /* Adjust this value to move the logo up or down */
-            right: 100px;  /* Adjust this value to move the logo left or right */
-            width: 350px;  /* Adjust the size of the logo */
-            height: auto;  /* Maintain aspect ratio */
-            transform: rotate(-20deg);  /* Slight rotation for sticker effect */
-            filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.3));  /* Drop shadow that respects transparency */
-            z-index: 1000;  /* Ensure logo appears above background */
+            /* Scales with the screen: min, preferred, max */
+            width: clamp(140px, 28vw, 350px);
+            top: clamp(16px, 8vh, 80px);
+            right: clamp(16px, 7vw, 100px);
+            height: auto;
+            transform: rotate(-20deg);  /* Sticker tilt */
+            filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.3));
+            z-index: 10;
+        }
+
+        /* Phones held upright: smaller logo, tucked into the corner */
+        @media (max-width: 600px) and (orientation: portrait) {
+            .logo {
+                width: 38vw;
+                top: max(16px, env(safe-area-inset-top));
+                right: max(12px, env(safe-area-inset-right));
+                transform: rotate(-15deg);
+            }
+        }
+
+        /* Short landscape screens (phones on their side) */
+        @media (max-height: 500px) and (orientation: landscape) {
+            .logo {
+                width: 22vh;
+                min-width: 110px;
+                top: 12px;
+                right: max(16px, env(safe-area-inset-right));
+            }
         }
     </style>
 </head>
 <body>
-    <div class="background"></div>
-    <img src="images/Logo_1.5MB.png" alt="Company Logo" class="logo">
+    <div class="background" role="img" aria-label="Agleto Games artwork"></div>
+    <img src="images/logo.png" alt="Agleto Games logo" class="logo" decoding="async">
 </body>
 </html>
